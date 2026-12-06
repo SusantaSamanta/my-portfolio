@@ -5,6 +5,7 @@ import About from "@/components/sections/About";
 import Home from "@/components/sections/Home";
 import Skills from "../sections/Skills";
 import { useEffect } from "react";
+import Projects from "../sections/Projects";
 
 const HomePage = ({ scrollTo }: { scrollTo?: Pages }) => {
 
@@ -45,6 +46,10 @@ const HomePage = ({ scrollTo }: { scrollTo?: Pages }) => {
 
                 <div id="about">
                     <About />
+                </div>
+
+                <div id="projects">
+                    <Projects />
                 </div>
 
                 <div id="skills">

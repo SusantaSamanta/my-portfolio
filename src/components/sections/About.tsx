@@ -2,7 +2,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-
+import { useMotionValue } from "framer-motion";
 const values = [
     {
         label: "(a)",
@@ -31,25 +31,37 @@ const values = [
 ];
 
 export default function About() {
+
+
+    const mouseX = useMotionValue(0);
+    const mouseY = useMotionValue(0);
+
+    const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
+        const rect = e.currentTarget.getBoundingClientRect();
+        mouseX.set(e.clientX - rect.left - 150);
+        mouseY.set(e.clientY - rect.top - 840);
+    };
+
     return (
         <section
             id="about"
-            className="relative overflow-hidden border- border-gray-200 py-25 dark:border-white/10"
+            onMouseMove={handleMouseMove}
+            className="relative overflow-hidden py-25"
         >
             {/* Background Glow Effects */}
             <div className="pointer-events-none absolute left-0 top-1/6 h-44 w-44 rounded-full bg-blue-500/25 blur-[110px] dark:bg-blue-600/25" />
             <div className="pointer-events-none absolute right-0 top-1/3 h-48 w-48 rounded-full bg-purple-500/25 blur-[120px] dark:bg-purple-600/25" />
-            <div className="pointer-events-none absolute bottom-40 left-1/3 h-40 w-40 rounded-full bg-cyan-500/20 blur-[110px] dark:bg-cyan-600/20" />
+            {/* <div className="pointer-events-none absolute bottom-40 left-1/3 h-40 w-40 rounded-full bg-cyan-500/20 blur-[110px] dark:bg-cyan-600/20" /> */}
 
             {/* Dotted Background */}
-            <div
+            {/* <div
                 className="pointer-events-none absolute inset-0 opacity-[0.045] dark:opacity-[0.12]"
                 style={{
                     backgroundImage:
                         "radial-gradient(#64748b 1px, transparent 1px)",
                     backgroundSize: "22px 22px",
                 }}
-            />
+            /> */}
 
             <div className="relative mx-auto max-w-360 px-5 md:px-8 font-medium">
                 {/* About Heading */}
@@ -190,15 +202,17 @@ export default function About() {
                         What I Care About
                     </p>
 
-                    <div className="grid overflow-hidden rounded-xl border border-gray-200 bg-white/50 dark:border-white/10 dark:bg-white/2 sm:grid-cols-2">
+                    <div
+
+                        className="relative grid overflow-hidden rounded-xl border border-gray-200 bg-white/10 dark:border-gray-900 dark:bg-slate-800/20 sm:grid-cols-2">
                         {values.map((item, index) => (
                             <div
                                 key={item.label}
                                 className={`p-6 md:p-8 ${index < 2
-                                    ? "border-b border-gray-200 dark:border-white/10"
+                                    ? "border-b border-gray-200 dark:border-gray-900"
                                     : ""
                                     } ${index % 2 === 0
-                                        ? "sm:border-r sm:border-gray-200 dark:sm:border-white/10"
+                                        ? "sm:border-r sm:border-gray-200 dark:sm:border-gray-900"
                                         : ""
                                     }`}
                             >
@@ -215,6 +229,10 @@ export default function About() {
                                 </p>
                             </div>
                         ))}
+                        <motion.div style={{
+                            x: mouseX,
+                            y: mouseY,
+                        }} className="absolute  h-40 w-40 rounded-full bg-blue-500/20 blur-[80px] dark:bg-cyan-600/10" />
                     </div>
                 </motion.div>
             </div>

@@ -12,6 +12,7 @@ const navLinks = [
   { name: "Projects", href: "#projects" },
   { name: "Experience", href: "#experience" },
   { name: "Skills", href: "#skills" },
+  { name: "Education", href: "#education" },
   { name: "Contact", href: "#contact" },
 ];
 
@@ -42,7 +43,7 @@ export default function Navbar() {
       const currentScrollY = window.scrollY;
       const delta = currentScrollY - lastScrollY;
 
-      if (isOpen || isNavigating.current || currentScrollY <= 300) {
+      if (isOpen || isNavigating.current || currentScrollY <= 200) {
         setIsHidden(false);
         scrollDownDistance = 0;
         lastScrollY = currentScrollY;
